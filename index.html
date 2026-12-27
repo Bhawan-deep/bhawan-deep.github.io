@@ -1,13 +1,333 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhawan | Developer</title>
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Bhawan — Computer Science student and software developer. Explore my projects, skills and work.">
+  <title>Bhawan — Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #a3e635;
+      --mono: "DM Mono", monospace;
+      --font: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 88%); margin: auto; }
+
+    nav {
+      height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 20px; font-weight: 700; letter-spacing: -1px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 30px; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero { padding: 115px 0 105px; }
+    .eyebrow {
+      font: 12px var(--mono);
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(46px, 8vw, 82px);
+      line-height: 1.05;
+      letter-spacing: -5px;
+      max-width: 850px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-description {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 570px;
+      margin: 28px 0 32px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .button {
+      padding: 12px 21px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .button.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    .button:hover { transform: translateY(-3px); }
+
+    .section { padding: 85px 0; border-top: 1px solid var(--border); }
+    .section-label {
+      font: 12px var(--mono);
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+    h2 { font-size: clamp(30px, 5vw, 43px); letter-spacing: -2px; margin-bottom: 28px; }
+    .about-text { color: var(--muted); max-width: 720px; font-size: 16px; }
+    .about-text p + p { margin-top: 15px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+    .skill {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: 12px var(--mono);
+      color: #d4d4d8;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .project {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 27px;
+      transition: .25s;
+    }
+    .project:hover { border-color: #71717a; transform: translateY(-4px); }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .project-number { font: 12px var(--mono); color: var(--accent); }
+    .status { font: 10px var(--mono); color: var(--muted); border: 1px solid var(--border); padding: 5px 8px; }
+    .project h3 { font-size: 21px; margin-bottom: 10px; }
+    .project p { color: var(--muted); font-size: 14px; min-height: 68px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .tag { font: 10px var(--mono); color: var(--accent); background: #1a2410; padding: 5px 8px; }
+
+    .highlight {
+      border: 1px solid var(--border);
+      padding: 28px;
+      background: linear-gradient(120deg, #141a0d, #111114 65%);
+      margin-top: 25px;
+    }
+    .highlight strong { color: var(--accent); font-size: 28px; }
+    .highlight p { color: var(--muted); margin-top: 6px; font-size: 14px; }
+
+    .contact-box {
+      padding: 40px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .contact-box p { color: var(--muted); max-width: 540px; margin-bottom: 25px; }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font: 11px var(--mono);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    @media (max-width: 650px) {
+      .nav-links { gap: 13px; font-size: 11px; }
+      .hero { padding: 85px 0; }
+      h1 { letter-spacing: -3px; }
+      .projects { grid-template-columns: 1fr; }
+      .section { padding: 65px 0; }
+      .contact-box { padding: 25px; }
+      footer { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hi, I'm Bhawan 👋</h1>
-  <p>Computer Science student and software developer.</p>
-  <p>Welcome to my website!</p>
+
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">bhawan<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Computer Science · Software Development</div>
+      <h1>Building things<br>that <span>actually work.</span></h1>
+      <p class="hero-description">
+        I'm Bhawan, a Computer Science student interested in building software,
+        exploring systems, and turning technical ideas into useful products.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore my work ↘</a>
+        <a class="button" href="https://github.com/Bhawan-deep" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="section" id="about">
+      <div class="section-label">01 / ABOUT</div>
+      <h2>A little about me.</h2>
+      <div class="about-text">
+        <p>
+          I'm pursuing a B.Tech in Computer Science and Engineering.
+          I enjoy understanding how software works beneath the surface,
+          from backend architecture and APIs to networking and deployment.
+        </p>
+        <p>
+          I learn by building. My work spans full-stack applications,
+          browser tools, AI integrations and experiments with connected devices.
+          I'm constantly exploring new technologies and improving my engineering skills.
+        </p>
+      </div>
+
+      <div class="skills">
+        <span class="skill">C++</span>
+        <span class="skill">Java</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">React</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">Express</span>
+        <span class="skill">MongoDB</span>
+        <span class="skill">REST APIs</span>
+        <span class="skill">Git & GitHub</span>
+        <span class="skill">Socket.IO</span>
+        <span class="skill">AI API Integration</span>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-label">02 / SELECTED WORK</div>
+      <h2>Things I've been building.</h2>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT_01</span>
+            <span class="status">IN DEVELOPMENT</span>
+          </div>
+          <h3>Interview Arena</h3>
+          <p>
+            A full-stack interview platform with candidate and interviewer
+            roles, authentication, room creation and real-time chat.
+          </p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Socket.IO</span>
+            <span class="tag">JWT</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT_02</span>
+            <span class="status">PROTOTYPE</span>
+          </div>
+          <h3>PrepPilot</h3>
+          <p>
+            A browser extension experiment that brings AI-powered explanations
+            to coding practice through a browser interface and backend API.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Chrome Extension</span>
+            <span class="tag">Express</span>
+            <span class="tag">Gemini API</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT_03</span>
+            <span class="status">EXPERIMENTAL</span>
+          </div>
+          <h3>RoomSense AI</h3>
+          <p>
+            Exploring camera-free room activity sensing using Wi-Fi signals,
+            ESP32 hardware and signal-processing concepts.
+          </p>
+          <div class="tags">
+            <span class="tag">ESP32-S3</span>
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">React</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT_04</span>
+            <span class="status">PROTOTYPE</span>
+          </div>
+          <h3>Deadline Guardian</h3>
+          <p>
+            An AI-assisted project exploring agent-based workflows for
+            tracking deadlines and helping users manage tasks.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Gemini</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="highlight">
+        <strong>3rd Runner-Up</strong>
+        <p>AlgOlympia Hackathon · Among 170+ participating teams · Team Lead</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-label">03 / CONTACT</div>
+      <div class="contact-box">
+        <h2>Let's connect.</h2>
+        <p>
+          Interested in software engineering, interesting technical problems
+          and opportunities to build things with other developers.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Bhawan-deep" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Bhawan</span>
+      <span>Designed & built with HTML, CSS and JavaScript.</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
